@@ -1,1 +1,0 @@
-[SVG canvases](https://github.com/wout/svg.js/wiki/SVG-canvases)
