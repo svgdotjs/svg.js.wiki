@@ -1,1 +1,0 @@
-[Create a canvas](https://github.com/wout/svg.js/wiki/Create-canvas)
