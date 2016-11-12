@@ -13,11 +13,12 @@ I have created a `pre-commit` hook that will build a new `dist/svg.js` and run t
 npm run build && npm test
 
 # check how the test went
-[ $? = 0 ] || echo "Your current build does not pass our unit tests - please make them pass before you push"
+testCode=$?
+[ "$testCode" = 0 ] || echo "Your current build does not pass our unit tests - please make them pass before you push"
 # revert artifacts created during build
 git reset --hard $(git log -1 --pretty=%H)
-# exit with an error
-exit 1
+# exit with the test exit code
+exit $testCode
 ```
 
 A failed push looks something like this:
