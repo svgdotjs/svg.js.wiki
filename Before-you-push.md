@@ -4,7 +4,7 @@ This has happen to me a couple of times and as a svg.js contributor, it's embarr
 
 Fortunately `git` has a `pre-push` hook which can save yourself from the embarrassment.
 
-I have created a `pre-commit` hook that will build a new `dist/svg.js` and run the tests. It's developed on Ubuntu 16.04 but should work on all *nix platforms.
+I have created a `pre-commit` hook that will build a new `dist/svg.js` and run the tests. It's developed on Ubuntu 16.04 but should work on all *nix platforms. You can disable this check with `git push --no-verify`
 
 **[pre-commit](https://gist.github.com/dotnetCarpenter/bb6c2f040e11922cc8f81ef42a8054fd)**
 ```sh
@@ -61,5 +61,6 @@ error: failed to push some refs to 'https://github.com/dotnetCarpenter/svg.js.gi
 ## Install ##
 Put [pre-commit](https://gist.github.com/dotnetCarpenter/bb6c2f040e11922cc8f81ef42a8054fd) in your local svg.js repository, in the .git/hooks folder and make it executable `sudo chmod +x .git/hooks/pre-push`.
 
+To disable the check when you push, write `git push --no-verify`.
 
 Happy coding - [dotnetCarpenter](/dotnetCarpenter)
