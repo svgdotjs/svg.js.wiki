@@ -22,7 +22,7 @@ exit $testCode
 ```
 
 A failed push looks something like this:
-```sh
+```
 git push
 
 > svg.js@2.3.6 build:test /home/dotnet/projects/opensource/svg.js
