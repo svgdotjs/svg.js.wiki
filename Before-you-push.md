@@ -10,7 +10,7 @@ I have created a `pre-commit` hook that will build a new `dist/svg.js` and run t
 ```sh
 #!/bin/sh
 
-npm run build && npm test
+npm run build:test && npm run test:quick
 
 # check how the test went
 testCode=$?
@@ -54,7 +54,7 @@ Firefox 49.0.0 (Ubuntu 0.0.0) ERROR
 
 
 npm ERR! Test failed.  See above for more details.
-You're current build does not pass our unit tests - please make them pass before you push
+Your current build does not pass our unit tests - please make them pass before you push
 HEAD is now at d726e14 no no no
 error: failed to push some refs to 'https://github.com/dotnetCarpenter/svg.js.git'
 ```
