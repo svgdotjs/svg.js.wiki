@@ -25,37 +25,49 @@ A failed push looks something like this:
 ```sh
 git push
 
-> svg.js@2.3.6 build /home/dotnet/projects/opensource/svg.js
-> gulp
+> svg.js@2.3.6 build:test /home/dotnet/projects/opensource/svg.js
+> gulp unify
 
-[22:44:56] Using gulpfile ~/projects/opensource/svg.js/gulpfile.js
-[22:44:56] Starting 'clean'...
-[22:44:56] Finished 'clean' after 40 ms
-[22:44:56] Starting 'unify'...
-[22:44:56] Full svg.js 137.12 kB
-[22:44:56] Finished 'unify' after 326 ms
-[22:44:56] Starting 'minify'...
-[22:44:59] Minified svg.min.js 43.09 kB
-[22:44:59] Gzipped svg.min.js 11.92 kB (gzipped)
-[22:44:59] Finished 'minify' after 2.86 s
-[22:44:59] Starting 'default'...
-[22:44:59] Finished 'default' after 109 μs
+[14:20:12] Using gulpfile ~/projects/opensource/svg.js/gulpfile.js
+[14:20:12] Starting 'clean'...
+[14:20:12] Finished 'clean' after 34 ms
+[14:20:12] Starting 'unify'...
+[14:20:13] Full svg.js 137.14 kB
+[14:20:13] Finished 'unify' after 318 ms
 
-> svg.js@2.3.6 test /home/dotnet/projects/opensource/svg.js
-> karma start .config/karma.conf.js --single-run
+> svg.js@2.3.6 test:quick /home/dotnet/projects/opensource/svg.js
+> karma start .config/karma.quick.js
 
-12 11 2016 22:45:02.551:INFO [karma]: Karma v1.3.0 server started at http://localhost:9876/
-12 11 2016 22:45:02.558:INFO [launcher]: Launching browser Firefox with unlimited concurrency
-12 11 2016 22:45:02.594:INFO [launcher]: Starting browser Firefox
-12 11 2016 22:45:12.267:INFO [Firefox 49.0.0 (Ubuntu 0.0.0)]: Connected on socket /#FpWEYv-hXO7uHceOAAAA with id 12632509
-Firefox 49.0.0 (Ubuntu 0.0.0) ERROR
-  Error: this won't work
-  at dist/svg.js:3493
+PhantomJS 2.1.1 (Linux 0.0.0) ERROR
+  TypeError: undefined is not a function (evaluating 'root.callFailingFooBar()')
+  at dist/svg.js:21
 
 
-npm ERR! Test failed.  See above for more details.
+
+npm ERR! Linux 4.4.0-45-generic
+npm ERR! argv "/home/dotnet/.nvm/versions/node/v7.0.0/bin/node" "/home/dotnet/.nvm/versions/node/v7.0.0/bin/npm" "run" "test:quick"
+npm ERR! node v7.0.0
+npm ERR! npm  v3.10.8
+npm ERR! code ELIFECYCLE
+npm ERR! svg.js@2.3.6 test:quick: `karma start .config/karma.quick.js`
+npm ERR! Exit status 1
+npm ERR! 
+npm ERR! Failed at the svg.js@2.3.6 test:quick script 'karma start .config/karma.quick.js'.
+npm ERR! Make sure you have the latest version of node.js and npm installed.
+npm ERR! If you do, this is most likely a problem with the svg.js package,
+npm ERR! not with npm itself.
+npm ERR! Tell the author that this fails on your system:
+npm ERR!     karma start .config/karma.quick.js
+npm ERR! You can get information on how to open an issue for this project with:
+npm ERR!     npm bugs svg.js
+npm ERR! Or if that isn't available, you can get their info via:
+npm ERR!     npm owner ls svg.js
+npm ERR! There is likely additional logging output above.
+
+npm ERR! Please include the following file with any support request:
+npm ERR!     /home/dotnet/projects/opensource/svg.js/npm-debug.log
 Your current build does not pass our unit tests - please make them pass before you push
-HEAD is now at d726e14 no no no
+HEAD is now at b66f005 Calling new awesome method
 error: failed to push some refs to 'https://github.com/dotnetCarpenter/svg.js.git'
 ```
 
